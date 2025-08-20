@@ -1,0 +1,151 @@
+# Real‑Time Object Detection on Video with Ultralytics YOLOv8
+
+Detect objects frame‑by‑frame in a local video (or webcam) using Ultralytics YOLOv8 and OpenCV. The script draws bounding boxes, class labels, confidence scores, and live FPS, then saves an annotated MP4.
+
+---
+
+## ✨ Features
+
+* Load pretrained YOLOv8 model (default: `yolov8n.pt`)
+* Run detection on a video file (or webcam)
+* Draw bounding boxes, class names, and confidences
+* Adjustable inference size (`imgsz`), confidence threshold, and IoU NMS
+* Live FPS overlay
+* Saves output to MP4 (H.264/`mp4v`)
+
+---
+
+## 📂 Repository Structure
+
+```
+.
+├── main.py                 # Entry script (this repo)
+├── requirements.txt        # ultralytics, opencv-python, numpy
+└── README.md               # You are here
+```
+
+---
+
+## 🧰 Requirements
+
+* Python 3.8+
+* OS: Windows / Linux / macOS
+* (Optional) NVIDIA GPU + CUDA for faster inference (Ultralytics auto‑detects)
+
+**Python packages** (from `requirements.txt`):
+
+```
+ultralytics>=8.0.0
+opencv-python
+numpy
+```
+
+> If you plan to use a GPU, install a CUDA‑compatible PyTorch before `ultralytics` (see PyTorch docs), then `pip install ultralytics`.
+
+---
+
+## ⚙️ Installation
+
+```bash
+# 1) Create and activate a virtual environment (recommended)
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS/Linux
+source .venv/bin/activate
+
+# 2) Install dependencies
+pip install -r requirements.txt
+```
+
+---
+
+## ▶️ Usage
+
+The script defaults to reading a local video file path set inside `main.py` (variable `video_path`).
+
+### A) Run on a video file (default)
+
+1. Put your video in the project folder.
+2. Open `main.py` and set:
+
+```python
+video_path = "Funniest Cat Video Compilation 2024.mp4"  # replace with your file
+```
+
+3. Run:
+
+```bash
+python main.py
+```
+
+### B) Run on webcam (camera index 0)
+
+Replace the capture line in `main.py` with:
+
+```python
+cap = cv2.VideoCapture(0)
+```
+
+Then run:
+
+```bash
+python main.py
+```
+
+> Press **`q`** to stop the stream.
+
+---
+
+## 🧪 Inference Settings
+
+Inside `main.py`:
+
+```python
+results = model.predict(
+    source=rgb,
+    device='cpu',     # change to 'cuda' if you have a GPU
+    imgsz=640,
+    conf=0.25,
+    iou=0.45,
+    verbose=False
+)[0]
+```
+
+* **device**: `'cpu'` or `'cuda'`
+* **imgsz**: inference size (higher = better accuracy, slower)
+* **conf**: confidence threshold (0.0–1.0)
+* **iou**: IoU threshold for NMS (0.0–1.0)
+
+The model is loaded via:
+
+```python
+model = YOLO('yolov8n.pt')
+```
+
+You can swap to other weights (e.g., `yolov8s.pt`, custom `.pt`).
+
+---
+
+## 💾 Output
+
+* Annotated video is saved as **`output_detected 2.mp4`** in the project root.
+* A preview window titled **YOLO Video Detection** also shows live results (desktop environments only).
+
+> If you’re on a headless environment (e.g., servers/Kaggle), comment out the `cv2.imshow(...)` line and rely on the saved MP4.
+
+---
+
+## 📸 Screenshots / Demo
+
+
+Markdown to embed:
+
+```markdown
+![Detection example 1](output 1.jpg)
+![Detection example 2](output 2.jpg)
+![Detection example 3](output 3.jpg)
+![Detection example 4](output 4.jpg)
+![Short demo](assets/demo.gif)
+```
+
